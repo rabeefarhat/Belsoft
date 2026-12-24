@@ -1,6 +1,23 @@
-@BelSoft.Api_HostAddress = http://localhost:5018
+#@BelSoft.Api_HostAddress = http://localhost:5018
 
-GET {{BelSoft.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+@host = http://localhost:5018
+
+### L01 — First endpoints
+# ✅ Health check → 200
+GET {{host}}/api/health
 
 ###
+# ✅ All orders → 200 and three orders
+GET {{host}}/api/orders
+
+###
+# ✅ One order → 200 and Fabrikam Foods
+GET {{host}}/api/orders/2
+
+###
+# ❌ Unknown id → 404 with a JSON body that explains it
+GET {{host}}/api/orders/99
+
+###
+# ❌ Not a number → 404 with an empty body, the action never runs
+GET {{host}}/api/orders/abc
