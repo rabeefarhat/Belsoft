@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+
+# Belsoft: files that hold secrets or local settings
+.env
+local.settings.json
+secrets.txt
