@@ -1,7 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
-    <File Path="secrets.txt" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/BelSoft.Api/BelSoft.Api.csproj" />

@@ -21,3 +21,108 @@ GET {{host}}/api/orders/99
 ###
 # ❌ Not a number → 404 with an empty body, the action never runs
 GET {{host}}/api/orders/abc
+
+
+
+### L03 — HTTP and REST
+# Restart the API before you run this section: the ids assume the three sample orders.
+# ✅ Create → 201 with a Location header
+# @name createOrder
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Adventure Works",
+  "total": 320.00
+}
+
+###
+# ✅ Follow the Location header → 200 and the new order (send createOrder first)
+GET {{createOrder.response.headers.Location}}
+
+###
+# ❌ The same POST again → 201, and now there are two orders
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Adventure Works",
+  "total": 320.00
+}
+
+###
+# ✅ Replace order 2 → 204. Send it twice: 204 again, the same state
+PUT {{host}}/api/orders/2
+Content-Type: application/json
+
+{
+  "customerName": "Fabrikam Foods",
+  "total": 1300.00
+}
+
+###
+# ❌ Replace an unknown order → 404
+PUT {{host}}/api/orders/99
+Content-Type: application/json
+
+{
+  "customerName": "Nobody",
+  "total": 1.00
+}
+
+###
+# ✅ Delete order 3 → 204. ❌ Send it again → 404, the same state
+DELETE {{host}}/api/orders/3
+
+###
+# ❌ XML instead of JSON → 415
+POST {{host}}/api/orders
+Content-Type: application/xml
+
+<order><customerName>Adventure Works</customerName></order>
+
+###
+# ❌ A verb this address does not support → 405 with an Allow header
+PATCH {{host}}/api/orders/1
+
+###
+# ❌ No customer name → 400
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "total": 320.00
+}
+
+###
+# ✅ Asking for XML → 200, but the answer is JSON
+GET {{host}}/api/orders
+Accept: application/xml
+
+###
+# ✅ Set the language preference → 204 with a Set-Cookie header
+PUT {{host}}/api/preferences
+Content-Type: application/json
+
+{
+  "language": "fr"
+}
+
+###
+# ✅ Send the cookie by hand → 200 and "fr"
+GET {{host}}/api/preferences
+Cookie: belsoft_language=fr
+
+###
+# ❌ A cookie somebody edited → 200, but the default "en"
+GET {{host}}/api/preferences
+Cookie: belsoft_language=hacked
+
+###
+# ❌ An unknown language → 400
+PUT {{host}}/api/preferences
+Content-Type: application/json
+
+{
+  "language": "xx"
+}

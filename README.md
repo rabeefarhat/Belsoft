@@ -10,10 +10,16 @@ This is a learning project. It has no real users and stores no real data.
 |---|---|
 | `GET /api/health` | 200, the service is running |
 | `GET /api/orders` | 200, all orders |
-| `GET /api/orders/2` | 200, one order |
-| `GET /api/orders/99` | 404, unknown order |
+| `GET /api/orders/2` | 200, one order · 404 if unknown |
+| `POST /api/orders` | 201, a new order and its address |
+| `PUT /api/orders/2` | 204, the order is replaced · 404 if unknown |
+| `DELETE /api/orders/2` | 204, the order is removed · 404 if unknown |
+| `GET /api/preferences` | 200, the language stored in a cookie |
+| `PUT /api/preferences` | 204, the cookie is set · 400 for an unknown language |
 
-The orders are sample data in memory. There is no database, no sign-in and no automated test yet.
+The rules behind the URLs, verbs and status codes are in [docs/api/conventions.md](docs/api/conventions.md).
+
+The orders are sample data in memory: a restart brings back the first three. There is no database, no sign-in and no automated test yet.
 
 ## Run it
 
